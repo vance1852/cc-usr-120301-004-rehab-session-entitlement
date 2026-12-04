@@ -49,57 +49,149 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          22,
+          "old-patient-confirmation",
+          "clinic-a",
+          "B1"
+        ],
+        [
+          23,
+          "new-appointment-moved-with-signature",
+          "U1",
+          "L2",
+          [
+            30,
+            34
+          ]
+        ],
+        [
+          24,
+          "old-segment-started",
+          "clinic-a",
+          "L1"
+        ],
+        [
+          26,
+          "segment-validated",
+          "clinic-a",
+          "L1"
+        ],
+        [
+          31,
+          "new-window-admission-with-new-entitlement",
+          "clinic-b",
+          "L2",
+          "B2"
+        ]
+      ],
+      "expected": "B1 留原处补做，接续诊所原窗不能开训，后续用独立权益实际办理。老动作记录与重传只核销一次。"
+    },
+    {
+      "observed": [
+        [
+          22,
+          "transfer-accepted-by-clinics-and-patient",
+          "U1",
+          "B1"
+        ],
+        [
+          23,
+          "new-plan-started",
+          "clinic-b",
+          "L2"
+        ],
+        [
+          24,
+          "old-residual-followup-booked",
+          "clinic-a",
+          "L1",
+          [
+            31,
+            34
+          ]
+        ],
+        [
+          26,
+          "new-segment-validated",
+          "clinic-b",
+          "L2"
+        ],
+        [
+          32,
+          "separate-support-received",
+          "clinic-a",
+          "L1",
+          "B3"
+        ]
+      ],
+      "expected": "B1 改约才切给接续诊所，原已做部分依旧查到但原余段未完成，需要按另一预约接续；已发接受单均可查。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "patient": "U1",
+    "singleEntitlement": "B1",
+    "holdsOnSignedConfirmation": true,
+    "releaseBeforeStartOnlyWithClinicAndPatientReceipt": true,
+    "consumedOnAttestedRun": true,
+    "unspentMovementRecord": "reach",
+    "remainingOldFollowupAlsoNeedsB1": true,
+    "clinicA": [
+      24,
+      27
+    ],
+    "clinicB": [
+      23,
+      27
+    ],
+    "laterAlternatives": {
+      "L1": [
+        31,
+        34
+      ],
+      "L2": [
+        30,
+        34
+      ]
+    },
+    "noSimultaneousUse": true
+  },
+  "commonFollowup": [
     [
-      {
-        "at": 22,
-        "kind": "partial-benefit-use-accepted",
-        "object": "L1",
-        "subject": "B1"
-      },
-      {
-        "at": 24,
-        "kind": "old-appointment-confirmed",
-        "object": "L1",
-        "subject": "clinic-a"
-      },
-      {
-        "at": 26,
-        "kind": "followup-action-confirmed",
-        "object": "L1",
-        "subject": "balance"
-      },
-      {
-        "at": 27,
-        "kind": "next-plan-awaits-next-benefit",
-        "object": "L2",
-        "subject": "B1"
-      }
+      22,
+      "new-clinic-asks",
+      "clinic-b",
+      "U1",
+      "B1"
     ],
     [
-      {
-        "at": 22,
-        "kind": "carry-forward-accepted",
-        "object": "L2",
-        "subject": "B1"
-      },
-      {
-        "at": 23,
-        "kind": "actual-session-started",
-        "object": "L2",
-        "subject": "clinic-b"
-      },
-      {
-        "at": 24,
-        "kind": "old-part-preserved",
-        "object": "L1",
-        "subject": "reach"
-      },
-      {
-        "at": 27,
-        "kind": "new-plan-confirmed",
-        "object": "L2",
-        "subject": "B1"
-      }
+      24,
+      "old-clinic-asks",
+      "clinic-a",
+      "U1",
+      "B1"
+    ],
+    [
+      26,
+      "old-upload-repeated",
+      "device",
+      "U1",
+      "reach"
+    ],
+    [
+      27,
+      "eligibility-query",
+      "staff",
+      "U1"
+    ],
+    [
+      32,
+      "next-clinic-followup-request",
+      "U1",
+      "desk"
     ]
-  ]
+  ],
+  "sampleFormat": "事件采用合成时钟。每组办理单独从共同前序开始，接收相同的 commonFollowup，observed 只描述各次特有的确认与实际执行。数组项顺序是时间、动作、办理人或来源、对象、可选凭据。"
 }
