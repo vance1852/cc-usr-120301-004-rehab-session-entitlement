@@ -1,0 +1,105 @@
+{
+  "contract": {
+    "exampleOnly": true,
+    "patient": "U1",
+    "benefit": "B1",
+    "oneActiveUse": true,
+    "oldPlan": "L1",
+    "newPlan": "L2",
+    "actualAfter": "affirmed",
+    "oldClinic": {
+      "session": [
+        24,
+        29
+      ],
+      "acceptsStandalone": true
+    },
+    "newClinic": {
+      "slot": [
+        23,
+        28
+      ],
+      "mayWait": true
+    }
+  },
+  "before": [
+    {
+      "at": 15,
+      "kind": "validated-exercise",
+      "object": "L1",
+      "subject": "reach"
+    },
+    {
+      "at": 18,
+      "kind": "calibration-loss",
+      "object": "L1",
+      "subject": "balance"
+    },
+    {
+      "at": 21,
+      "kind": "plan-changed",
+      "object": "L2",
+      "subject": "clinic-b"
+    },
+    {
+      "at": 22,
+      "kind": "new-slot-requested",
+      "object": "L2",
+      "subject": "B1"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 22,
+        "kind": "partial-benefit-use-accepted",
+        "object": "L1",
+        "subject": "B1"
+      },
+      {
+        "at": 24,
+        "kind": "old-appointment-confirmed",
+        "object": "L1",
+        "subject": "clinic-a"
+      },
+      {
+        "at": 26,
+        "kind": "followup-action-confirmed",
+        "object": "L1",
+        "subject": "balance"
+      },
+      {
+        "at": 27,
+        "kind": "next-plan-awaits-next-benefit",
+        "object": "L2",
+        "subject": "B1"
+      }
+    ],
+    [
+      {
+        "at": 22,
+        "kind": "carry-forward-accepted",
+        "object": "L2",
+        "subject": "B1"
+      },
+      {
+        "at": 23,
+        "kind": "actual-session-started",
+        "object": "L2",
+        "subject": "clinic-b"
+      },
+      {
+        "at": 24,
+        "kind": "old-part-preserved",
+        "object": "L1",
+        "subject": "reach"
+      },
+      {
+        "at": 27,
+        "kind": "new-plan-confirmed",
+        "object": "L2",
+        "subject": "B1"
+      }
+    ]
+  ]
+}
