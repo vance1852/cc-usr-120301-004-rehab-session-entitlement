@@ -1,6 +1,6 @@
 {
   "name": "cc-rehab-session-entitlement",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,6 +8,12 @@
   },
   "scripts": {
     "check": "node src/check-scenario.mjs fixtures/scenario.json",
-    "test": "node --test"
-  }
+    "handover": "node src/replay/run-handover.mjs handover-scenario.json",
+    "demo": "node examples/demo.mjs",
+    "start": "node src/server.mjs",
+    "serve": "node src/cli.mjs serve",
+    "test": "node --test",
+    "verify": "npm test && npm run check && npm run handover"
+  },
+  "description": "居家康复传感训练：训练方案、传感器采集事实、治疗师判定与疗程权益核销连成可继续办理的过程（零第三方依赖）"
 }

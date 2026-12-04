@@ -10,3 +10,7 @@ coverage/
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# 本地运行时状态文件（HTTP 服务 --state / REHAB_STATE_FILE）
+.rehab/
+*.state.json
